@@ -1,0 +1,53 @@
+\section{Dataset and Preprocessing}
+
+\subsection{Dataset Description}
+
+We use the Smart Irrigation Water Requirement Prediction dataset, It contains 10000 samples. Each sample represents a unique combination of environmental conditions, soil properties, crop characteristics, and management practices. The dataset contains 20 features categorized into numerical and categorical variables, with a three-class target variable indicating irrigation need level.
+
+The 11 numerical features capture continuous measurements:
+\begin{itemize}
+\item \textbf{Environmental variables:} Temperature (°C), Humidity (\%), Rainfall (mm), Wind Speed (km/h), Solar Radiation (MJ/m²)
+\item \textbf{Soil properties:} Soil Moisture (\%), pH, Nitrogen (ppm), Phosphorus (ppm), Potassium (ppm)
+\item \textbf{Crop characteristics:} Crop Age (days)
+\end{itemize}
+
+The 8 categorical features represent discrete agricultural attributes:
+\begin{itemize}
+\item Soil Type (e.g., Clay, Loam, Sandy)
+\item Crop Type (e.g., Wheat, Rice, Maize, Cotton)
+\item Crop Growth Stage (e.g., Germination, Vegetative, Flowering, Maturity)
+\item Season (Spring, Summer, Autumn, Winter)
+\item Irrigation Type (Drip, Sprinkler, Flood)
+\item Water Source (Groundwater, Surface Water, Rainwater)
+\item Mulching Used (Yes, No)
+\item Region (geographical location identifier)
+\end{itemize}
+
+The target variable classifies irrigation need into three levels: Low (5,864 samples, 58.64\%), Medium (3,800 samples, 38.00\%), and High (336 samples, 3.36\%). Figure \ref{fig:class_dist} illustrates this class distribution, revealing significant imbalance with the High irrigation need class being substantially underrepresented.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig1_class_distribution.png}
+\caption{Distribution of irrigation need classes in the dataset, showing significant imbalance with High class representing only 3.36\% of samples.}
+\label{fig:class_dist}
+\end{figure}
+
+\subsection{Data Preprocessing Pipeline}
+
+Effective preprocessing is essential for neural network training. Our pipeline consists of four stages:
+
+\subsubsection{Categorical Encoding}
+Neural networks require numerical inputs, necessitating encoding of categorical variables. We apply Label Encoding to all 8 categorical features, mapping each unique category to an integer. This approach is appropriate for tree-based feature selection. For the final neural network, the encoded values are standardized along with numerical features.
+
+\subsubsection{Feature Scaling}
+Neural networks are sensitive to feature scales due to gradient-based optimization. We apply Standard Scaler normalization to all features (both originally numerical and encoded categorical), transforming each feature to zero mean and unit variance:
+\begin{equation}
+x_{scaled} = \frac{x - \mu}{\sigma}
+\end{equation}
+where $\mu$ and $\sigma$ are the mean and standard deviation computed on the training set. Critically, scaling parameters are fitted only on training data and applied to test data to prevent information leakage.
+
+\subsubsection{Train-Test Split}
+We partition the dataset using stratified random sampling with an 80/20 split, yielding 8,000 training samples and 2,000 test samples. Stratification ensures that class proportions are preserved in both sets, maintaining the original distribution: Low (58.64\%), Medium (38.00\%), High (3.36\%). The test set remains completely isolated until final evaluation.
+
+\subsubsection{Handling Class Imbalance}
+The under representation of the High irrigation need class (3.36\%) poses a challenge for classifier training. We address this two mechanisms: (1) stratified sampling in all cross-validation folds ensures each fold contains representative samples from all classes, and (2) we evaluate performance using both micro-averaged metrics (overall accuracy) and macro-averaged metrics to ensure the model performs well across all classes, not just majority class.

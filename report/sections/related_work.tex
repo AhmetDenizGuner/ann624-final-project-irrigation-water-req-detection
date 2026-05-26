@@ -1,0 +1,17 @@
+\section{Related Work}
+
+\subsection{Machine Learning in Precision Agriculture}
+
+Sharma et al. \cite{sharma2021} gave a detailed account of machine learning in agriculture, specifically mentioning ensemble techniques and neural networks. Goap et al. \cite{goap2018} designed an IoT-based intelligent irrigation scheme using machine learning and showed its practical deployability. Vij et al. \cite{vij2020} evaluated decision tree, SVM, and neural networks for automation and concluded that neural networks performed better than others upon fine-tuning.
+
+\subsection{Neural Networks in Agriculture}
+
+Artificial neural networks can capture non-linearity effectively \cite{bishop2006, haykin2009}. The backpropagation algorithm \cite{rumelhart1986} allows efficient learning for multi-layered networks. Kumar et al. \cite{kumar2021} utilized neural networks for crop selection and found that a shallow architecture can yield good accuracy with proper regularization. Mekonnen et al. \cite{mekonnen2020} discussed the role of machine learning in WSNs, stressing the complexity-versus-deployability trade-off.
+
+\subsection{Optimization Techniques}
+
+Adam optimizer \cite{kingma2015} has become the standard choice for training deep learning models due to reliability and convergence speed. Random Forest \cite{breiman2001} yields feature importance for feature extraction. The use of the scikit-learn library \cite{pedregosa2011} ensures reproducibility in research. Bergstra et al. \cite{bergstra2012} showed the efficacy of randomized optimization but grid search is still important. Cross-validation technique \cite{kohavi1995} helps in estimating model performances reliably. Recent developments include batch normalization \cite{ioffe2015} and dropout layers \cite{srivastava2014}; however, simple models and proper weight initialization \cite{glorot2010} might suffice for shallow architectures.
+
+\subsection{Research Gap}
+
+Most existing works utilize binary classification for agricultural applications and not multi-level predictions. Additionally, most works rely on complicated deep learning models but do not justify their applicability and consider simpler models as well. Comprehensive ablation and statistical analyses of performance are missing. In this context, our study fills the existing research gap by conducting a systematic analysis of shallow ANNs in multi-class irrigation prediction

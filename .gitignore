@@ -1,0 +1,20 @@
+# IDE ve Editör Ayarları
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# İşletim Sistemi Dosyaları
+.DS_Store
+Thumbs.db
+
+# Python ve Ortam Dosyaları
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+env/

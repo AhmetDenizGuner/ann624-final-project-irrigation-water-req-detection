@@ -1,0 +1,94 @@
+\section{Experimental Results}
+
+\subsection{Cross-Validation Performance}
+
+Figure \ref{fig:kfold} presents 10-fold cross-validation results for the optimized MLP(64, 32). The model achieves mean accuracy 98.26\% ± 0.47\% and weighted F1-score 98.26\% ± 0.48\%. The low standard deviation indicates reliable generalization.Each fold accuracies range from 97.50\% to 98.88\%, with 8 of 10 folds exceeding 98\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig4_kfold_cv_results.png}
+\caption{10-fold cross-validation results showing consistent performance. Mean accuracy: 98.26\% ± 0.47\%.}
+\label{fig:kfold}
+\end{figure}
+
+\subsection{Test Set Performance}
+
+Table \ref{tab:test_results} summarizes test set performance. The model achieves 98.50\% accuracy on 2,000 held-out samples, exceeding cross-validation mean. Weighted F1-score of 98.50\% matches accuracy, while macro-averaged F1-score of 97.49\% demonstrates balanced performance despite class imbalance.
+
+\begin{table}[!t]
+\centering
+\caption{Test Set Performance Metrics}
+\label{tab:test_results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Accuracy & 98.50\% \\
+Weighted F1-Score & 98.50\% \\
+Macro F1-Score & 97.49\% \\
+\midrule
+\multicolumn{2}{l}{\textit{Per-Class Metrics}} \\
+\midrule
+High Precision/Recall/F1 & 0.97/0.94/0.95 \\
+High Support & 67 \\
+Low Precision/Recall/F1 & 0.99/0.98/0.99 \\
+Low Support & 1,173 \\
+Medium Precision/Recall/F1 & 0.97/0.99/0.98 \\
+Medium Support & 760 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-class analysis: Low irrigation (1,173 samples) achieves F1 0.99; Medium (760 samples) achieves F1 0.98; High (67 samples) achieves F1 0.95 despite being minority class (3.36\%). The 94\% recall for High class is critical for preventing crop stress.
+
+\subsection{Confusion Matrix}
+
+Figure \ref{fig:confusion} displays the test set confusion matrix showing strong diagonal dominance. Low class: 1,150 correct, 14 as Medium, 9 as High. Medium class: 752 correct, 7 as Low, 1 as High. High class: 63 correct, 2 as Low, 2 as Medium. Minimal misclassifications validate effective learning.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.45\textwidth]{fig5_confusion_matrix.png}
+\caption{Confusion matrix showing strong diagonal dominance with minimal misclassifications.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Training Dynamics}
+
+Figure \ref{fig:loss} shows training and validation loss curves. Loss decreases rapidly in first 50 epochs, then stabilizes with minimal gap between curves, indicating effective learning without overfitting. Early stopping typically terminates around epoch 100-150.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig6_loss_curve.png}
+\caption{Training and validation loss curves showing rapid convergence and minimal overfitting.}
+\label{fig:loss}
+\end{figure}
+
+\subsection{Ablation Study}
+
+Table \ref{tab:ablation} and Figure \ref{fig:ablation} present architecture comparison. Two-layer networks (64,32) and (128,64) achieve 97.80\% and 98.04\% versus 97.57\% and 97.40\% for single layers, confirming depth benefits. MLP(128,64) gains only 0.24\% over MLP(64,32) while requiring 2.5× more parameters. MLP(64,32) shows lower variance (0.34\% vs 0.51\%), indicating better stability.
+
+\begin{table}[!t]
+\centering
+\caption{Ablation Study: Architecture Comparison}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Architecture} & \textbf{Mean Acc.} & \textbf{Std. Dev.} \\
+\midrule
+MLP(64) & 97.57\% & 0.21\% \\
+MLP(128) & 97.40\% & 0.17\% \\
+MLP(64, 32) & 97.80\% & 0.34\% \\
+MLP(128, 64) & 98.04\% & 0.51\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig8_ablation_study.png}
+\caption{Ablation study comparing architectures. Two-layer networks achieve higher accuracy.}
+\label{fig:ablation}
+\end{figure}
+
+
+

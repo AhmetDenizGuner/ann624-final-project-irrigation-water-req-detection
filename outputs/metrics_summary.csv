@@ -1,0 +1,2 @@
+best_params,cv_mean_accuracy,cv_std_accuracy,cv_mean_f1_weighted,cv_std_f1_weighted,test_accuracy,test_f1_weighted,test_f1_macro,n_features_selected,selected_features,n_iterations
+"{'activation': 'tanh', 'alpha': 0.0001, 'hidden_layer_sizes': (64, 32), 'learning_rate_init': 0.01}",0.9826,0.0047,0.9826,0.0048,0.985,0.985,0.9749,6,"['Soil_Moisture', 'Temperature_C', 'Rainfall_mm', 'Wind_Speed_kmh', 'Crop_Growth_Stage', 'Mulching_Used']",41

@@ -1,0 +1,24 @@
+\section{Introduction}
+
+In fact, the agricultural sector is responsible for about 70\% of the global extraction of fresh water, making intelligent water management vital for efficient food production \cite{fao2020}. The increase in demand for water due to population growth, weather variations, and lack of natural resources makes it necessary to use modern precision agriculture technologies for saving water while growing enough crops. Conventional irrigation scheduling practices usually follow predetermined schemes or use manual observation methods, thus resulting in either too much watering (overwatering) or insufficient amount of watering (underwatering).
+
+Machine learning algorithms have been recognized as valuable solutions for decision support systems in agriculture \cite{sharma2021}. Various machine learning methods can be used for creating prediction models and decision-support tools, however, artificial neural networks show excellent performance in handling highly nonlinear interactions between the environment and agricultural results. Despite the rising interest to deeper neural network architectures with multiple hidden layers, traditional shallow ANNs with only 1 or 2 hidden layers prove to be superior in agriculture-related tasks because of their fast training speed, low complexity, low risk of overfitting, and explainability.
+
+\subsection{Motivation and Problem Statement}
+
+The first and foremost problem with Smart Irrigation is the accurate estimation of irrigation need from a diverse collection of sources such as meteorological parameters (Temperature, Humidity, Rainfall, and Wind Speed), Soil (Moisture, Type, and Texture), Crop (Type and Growth Stage), and Farming Practices (Type of Irrigation and Mulching), which have a complex correlation amongst each other. For example, an increase in temperature leads to evaporation of water vapor, but its magnitude depends upon relative humidity, wind speed, and soil absorption capacity.
+
+In our project, we solve irrigation need prediction as a classification problem involving a total of three categories, namely, Low, Medium, and High Irrigation Need. The proposed technique proves far more useful than regression because, in practice, one must classify whether irrigation is required or not, and not the exact amount of water. This project poses quite a few difficulties: (1) Class Imbalance with very few samples of High Irrigation Need, (2) Mixed Data Types that involve both continuous sensors reading and categorical farming information, and (3) High Accuracy for all classes.
+
+\subsection{Contributions}
+
+This paper makes the following contributions to smart irrigation research:
+
+\begin{itemize}
+\item We design an effective and efficient ANN architecture dedicated to irrigation need prediction, showing that a simple shallow architecture can yield results without employing sophisticated deep learning architectures.
+\item We apply careful feature selection based on Random Forest feature importance scores to narrow down 20 features into only 6 essential features with high classification accuracy, which is important for reducing the cost of sensor implementation.
+\item We implement hyperparameter tuning by grid search with nested cross-validation to optimize our ANN model among 32 different combinations of hyperparameters related to architecture, activation function, regularization, and learning rate.
+\item We obtain state-of-the-art performance with 98.50\% accuracy on test data with balanced performance on all irrigation need classes, especially the minority class named "High" (F1-score 95\%).
+\end{itemize}
+
+The rest of the paper is structured as follows: Section II provides the literature review of the existing machine learning techniques used for irrigation scheduling. Section III elaborates on data collection and pre-processing steps carried out to obtain the data required for analysis. The methodology, which includes feature selection, model structure, and optimization process, is discussed in Section IV.

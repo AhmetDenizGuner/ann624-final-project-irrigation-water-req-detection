@@ -1,0 +1,27 @@
+\section{Conclusion}
+
+This paper presented a shallow artificial neural network approach for multi-class irrigation need prediction. Through systematic feature selection, hyperparameter optimization, and rigorous evaluation, we demonstrated that a two-layer MLP architecture achieves exceptional performance.
+
+\subsection{Key Findings}
+
+\textbf{Feature efficiency:} Random Forest-based selection reduced features from 20 to 6 (Soil Moisture, Temperature, Rainfall, Wind Speed, Crop Growth Stage, Mulching) while maintaining high accuracy—a 70\% reduction with practical implications for sensor deployment costs.
+
+\textbf{Shallow architecture sufficiency:} The MLP(64,32) with tanh activation achieved 98.50\% test accuracy and 98.26\% mean cross-validation accuracy. Ablation studies confirmed two hidden layers outperform single-layer networks, but deeper architectures provide diminishing returns.
+
+\textbf{Balanced multi-class performance:} Despite severe class imbalance (58.64\% Low, 38.00\% Medium, 3.36\% High), the model achieved F1-scores exceeding 95\% across all classes. The 94\% recall for minority High class ensures critical irrigation events are not missed.
+
+\textbf{Robust generalization:} Low cross-validation standard deviation (0.47\%) and alignment between cross-validation and test performance indicate excellent generalization and reliability for deployment.
+
+\subsection{Practical Implications}
+
+\textbf{Computational efficiency:} Shallow ANNs require less computational resources than deep learning, suitable for edge computing on agricultural IoT devices with limited processing power.
+
+\textbf{Sensor optimization:} Six critical features enable targeted sensor deployment, reducing hardware costs while maintaining accuracy.
+
+\textbf{Actionable predictions:} Three-class formulation directly maps to irrigation decisions, facilitating automated control with high accuracy ensuring both water conservation and crop health.
+
+\subsection{Future Work}
+
+Future research directions include: (1) validation on diverse climates and crop varieties, (2) incorporating temporal sequences for trend modeling, (3) ensemble methods combining shallow ANNs with complementary models, (4) transfer learning for reduced data requirements, (5) uncertainty quantification for risk-aware decisions, and (6) multi-objective optimization for water, yield, and energy.
+
+This work demonstrates that shallow ANNs, when properly designed, effectively predict irrigation needs with high accuracy. As water scarcity intensifies globally, such intelligent systems will play critical roles in sustainable agriculture, enabling farmers to produce more food with less water. The success of shallow ANNs challenges assumptions that complex deep learning is necessary for agricultural tasks, suggesting simpler models with domain-informed engineering may offer superior trade-offs between accuracy, interpretability, and computational efficiency.

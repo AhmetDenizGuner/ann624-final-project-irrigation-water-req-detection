@@ -1,0 +1,65 @@
+\section{Methodology}
+
+\subsection{Feature Selection}
+
+In the case of 20 features, dimensionality reduction enhances generalization ability, decreases computation costs, and allows deployment of sensors. For feature selection, we use the random forest approach to find feature importance.
+
+To do so, a random forest classifier using 100 decision trees is trained on the dataset, and the importance scores of features are calculated using the mean decrease in impurity criteria \cite{breiman2001}. The importance scores can be seen in figure \ref{fig:feature_imp}. Our threshold-based selection method keeps those features having an importance score higher than 0.0526, resulting in selecting the following six features: soil moisture, temperature, rainfall, wind speed, crop growth stage, and mulching used.
+
+The selected features have their justification based on agronomy.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig3_feature_importance.png}
+\caption{Random Forest feature importance scores. Six features exceeding mean threshold (0.0526) are selected.}
+\label{fig:feature_imp}
+\end{figure}
+
+
+
+\subsection{Multi-Layer Perceptron Architecture}
+
+We employ a Multi-Layer Perceptron (MLP), a feedforward ANN with input layer, hidden layers, and output layer. For three-class classification:
+
+\begin{equation}
+\mathbf{h}^{(1)} = f^{(1)}(\mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)})
+\end{equation}
+\begin{equation}
+\mathbf{h}^{(2)} = f^{(2)}(\mathbf{W}^{(2)}\mathbf{h}^{(1)} + \mathbf{b}^{(2)})
+\end{equation}
+\begin{equation}
+\mathbf{y} = \text{softmax}(\mathbf{W}^{(3)}\mathbf{h}^{(2)} + \mathbf{b}^{(3)})
+\end{equation}
+
+where $\mathbf{x} \in \mathbb{R}^6$ is input, $\mathbf{h}^{(1)}$ and $\mathbf{h}^{(2)}$ are hidden activations, and $\mathbf{y} \in \mathbb{R}^3$ is output probability distribution.
+
+Training minimizes cross-entropy loss with L2 regularization:
+
+\begin{equation}
+\mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N}\sum_{c=1}^{3} y_{i,c} \log(\hat{y}_{i,c}) + \alpha \sum_{l} ||\mathbf{W}^{(l)}||^2
+\end{equation}
+
+\subsection{Hyperparameter Optimization}
+
+We conduct systematic grid search with nested cross-validation across 32 configurations:
+
+\begin{itemize}
+\item \textbf{Hidden layer sizes:} (64,), (128,), (64, 32), (128, 64)
+\item \textbf{Activation:} ReLU, tanh
+\item \textbf{L2 regularization:} 0.0001, 0.001
+\item \textbf{Learning rate:} 0.001, 0.01
+\end{itemize}
+
+For each configuration, 5-fold cross-validation computes mean accuracy. We use Adam optimizer \cite{kingma2015} with early stopping (patience=10 epochs).
+
+The optimal configuration: hidden layers (64, 32), activation tanh, $\alpha = 0.0001$, learning rate 0.01. The tanh activation provides outputs in $[-1, 1]$ with zero-centered gradients. The two-layer architecture with decreasing neurons (64 → 32) creates hierarchical feature representation.
+
+\subsection{Training and Evaluation}
+
+We implement the MLP using scikit-learn's MLPClassifier \cite{pedregosa2011}. Training uses mini-batch gradient descent with early stopping on 10\% validation split. We conduct 10-fold stratified cross-validation on the training set for robust performance estimates.
+
+Evaluation metrics include: Accuracy, Precision, Recall, F1-score (per-class and averaged), Macro-averaged F1 (unweighted mean ensuring balanced performance), Weighted F1 (class-frequency weighted), and Confusion Matrix.
+
+\subsection{Ablation Study}
+
+To validate architectural choices, we compare four configurations: MLP(64), MLP(128), MLP(64,32), and MLP(128,64). All use tanh activation, $\alpha=0.0001$, and learning rate 0.01. Each is evaluated using 10-fold cross-validation.
