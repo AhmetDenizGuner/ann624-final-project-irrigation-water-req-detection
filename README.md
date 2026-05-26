@@ -1,15 +1,16 @@
 # Smart Irrigation Need Prediction — ANN Classification Project
 
-**Course:** Artificial Neural Networks  
-**Institution:** Hacettepe University, Graduate School of Informatics  
-**Topic:** Shallow ANN-based multi-class classification of irrigation water requirement  
+**Course:** AIE624 Artificial Neural Networks  (Spring 2025/2026)
+**Institution:** Hacettepe University, Institute of Informatics, Artificial Intelligence
+**Topic:** Smart Irrigation Need Prediction Using Shallow
+Artificial Neural Networks
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Hacettepe_ANN_Project/
+project/
 │
 ├── data.csv                    # Raw dataset (Smart Irrigation, 10 000 samples)
 ├── main_script.py              # Main Python analysis script (local execution)
