@@ -31,11 +31,13 @@ Hacettepe_ANN_Project/
 │
 └── report/
     └── main.tex                # IEEE conference paper (LaTeX source)
+    └── report.pdf             
+    
 ```
 
 ---
 
-## 🚀 Quick Start — Local Execution
+## 🚀 Quick Start — Local Execution (Suggested it is fast)
 
 ### Requirements
 
@@ -49,7 +51,7 @@ pip install numpy pandas matplotlib seaborn scikit-learn notebook
 
 ```bash
 # 1. Clone / unzip the project folder
-cd Hacettepe_ANN_Project/
+cd project/
 
 # 2. Install dependencies
 pip install -r requirements.txt   # or use the pip command above
@@ -62,7 +64,7 @@ All output figures and CSV metrics will be saved to the `outputs/` folder automa
 
 ---
 
-## ☁️ Google Colab Execution
+## ☁️ Google Colab Execution (Too slow)
 
 1. Go to [https://colab.research.google.com](https://colab.research.google.com)
 2. Click **File → Upload notebook** and upload `project_colab.ipynb`
@@ -114,13 +116,10 @@ All output figures and CSV metrics will be saved to the `outputs/` folder automa
 - **Features:** 19 (11 numerical + 8 categorical)
 - **Target:** `Irrigation_Need` — Low (58.6%), Medium (38.0%), High (3.4%)
 - **Task:** Multi-class classification (3 classes)
+- **Source:** https://www.kaggle.com/datasets/miadul/irrigation-water-requirement-prediction-dataset/data
 
 ---
 
 ## 📝 Notes for the Instructor
-
-- All code is fully commented and follows PEP-8 style guidelines.
 - `main_script.py` is a standalone script — no Jupyter required.
 - `project_colab.ipynb` mirrors the script with added markdown explanations.
-- Figures are saved as high-resolution PNG files (150 dpi).
-- The LaTeX source (`report/main.tex`) compiles with pdflatex on Overleaf or locally.
