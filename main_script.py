@@ -46,7 +46,7 @@ warnings.filterwarnings('ignore')
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. PATHS & SETTINGS
 # ─────────────────────────────────────────────────────────────────────────────
-DATA_PATH   = './data.csv'
+DATA_PATH   = './data.csv' #TODO: replace with ./sampled_1000.csv for quick testing
 OUTPUT_DIR  = './outputs'
 RANDOM_SEED = 42
 
